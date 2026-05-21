@@ -18,6 +18,7 @@ import { countEmbeddedImages } from './imageCounter.js';
  * @property {{ page: number, count: number }[]} imagesPerPage
  * @property {string} analyzedAt
  * @property {boolean} largeFileWarning
+ * @property {string} fullText
  */
 
 /**
@@ -110,6 +111,7 @@ export async function analyzePdf(file, options = {}) {
     imagesPerPage: imageStats.imagesPerPage,
     analyzedAt: new Date().toISOString(),
     largeFileWarning: Boolean(validation.warning),
+    fullText: textStats.fullText,
   };
 
   report(100, 'Complete');

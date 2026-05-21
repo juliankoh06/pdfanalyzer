@@ -167,6 +167,51 @@ export function renderWordsPerPageChart(wordsPerPage) {
 }
 
 /**
+ * @param {'idle' | 'loading' | 'done' | 'error'} state
+ * @param {string} [content]
+ */
+export function renderSummary(state, content = '') {
+  const box = $('summary-box');
+  box.className = 'summary-box';
+
+  if (state === 'loading') {
+    box.classList.add('is-loading');
+    box.innerHTML = '<p class="summary-loading">Generating summary…</p>';
+    return;
+  }
+
+  if (state === 'error') {
+    box.classList.add('is-error');
+    box.innerHTML = `<p class="summary-error">${escapeSummaryHtml(content)}</p>`;
+    return;
+  }
+
+  if (state === 'done') {
+    const paragraphs = content.split(/\n\n+/).filter(Boolean);
+    box.replaceChildren();
+    for (const para of paragraphs) {
+      const p = document.createElement('p');
+      p.textContent = para.replace(/\n/g, ' ').trim();
+      box.appendChild(p);
+    }
+    return;
+  }
+
+  box.innerHTML = '<p class="summary-placeholder">Summary will appear here after analysis.</p>';
+}
+
+/**
+ * @param {string} value
+ * @returns {string}
+ */
+function escapeSummaryHtml(value) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+/**
  * Reset UI to initial upload state (keeps theme).
  */
 export function resetUploadUi() {
@@ -178,6 +223,7 @@ export function resetUploadUi() {
   $('results-section').classList.add('hidden');
   $('stats-grid').replaceChildren();
   $('per-page-chart').replaceChildren();
+  renderSummary('idle');
   $('file-input').value = '';
   $('drop-zone').classList.remove('is-dragover', 'is-busy');
 }

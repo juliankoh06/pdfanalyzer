@@ -449,6 +449,69 @@ body {
   line-height: 1.1;
 }
 
+/* Summary */
+.summary-section {
+  margin-top: 2rem;
+}
+
+.summary-section h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.summary-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  line-height: 1.65;
+  font-size: 0.95rem;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  animation: fadeUp 400ms ease both;
+}
+
+.summary-box p {
+  margin: 0 0 0.75rem;
+}
+
+.summary-box p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-placeholder,
+.summary-loading {
+  margin: 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.summary-box.is-loading .summary-loading {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.summary-box.is-error {
+  border-color: #fca5a5;
+  background: var(--error-bg);
+}
+
+.summary-error {
+  margin: 0;
+  color: var(--error-text);
+  font-style: normal;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 /* Per-page chart */
 .per-page-section {
   margin-top: 2rem;

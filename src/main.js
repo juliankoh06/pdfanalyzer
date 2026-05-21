@@ -2,6 +2,7 @@
  * Application entry — wires upload handlers and analysis.
  */
 import { analyzePdf, validatePdfFile } from './modules/pdfAnalyzer.js';
+import { summarizePdfText } from './modules/summarizer.js';
 import { initTheme } from './modules/theme.js';
 import {
   $,
@@ -11,6 +12,7 @@ import {
   showError,
   renderStats,
   renderWordsPerPageChart,
+  renderSummary,
   resetUploadUi,
 } from './modules/ui.js';
 
@@ -88,6 +90,17 @@ async function handleFile(file) {
     showFileMeta(result);
     renderStats(result);
     renderWordsPerPageChart(result.wordsPerPage);
+
+    renderSummary('loading');
+    updateProgress(92, 'Generating AI summary…');
+    try {
+      const summary = await summarizePdfText(result.fullText, result.fileName);
+      renderSummary('done', summary);
+    } catch (summaryErr) {
+      const msg =
+        summaryErr instanceof Error ? summaryErr.message : 'Could not generate summary.';
+      renderSummary('error', msg);
+    }
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Analysis failed. Please try another PDF.';
     showError(message);
